@@ -23,6 +23,17 @@ namespace TimeLord_Vyalykh
         public MainWindow()
         {
             InitializeComponent();
+            OpenPages(pages.stopwatch);
+        }
+        public enum pages
+        {
+            stopwatch,
+        }
+        ///<param name="_page">Открыть страницу</param
+        public void OpenPages(pages _page)
+        {
+            if (_page == pages.stopwatch)
+                frame.Navigate(new Pages.Stopwatch());
         }
     }
 }
