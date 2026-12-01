@@ -23,6 +23,7 @@ namespace TimeLord_Vyalykh.Pages
     {
         public DispatcherTimer dispatcherTimer = new DispatcherTimer();
         public float full_second = 0;
+        public int interval_time = 0;
         public bool start_stopwatch = false;
         public Stopwatch()
         {
@@ -33,13 +34,14 @@ namespace TimeLord_Vyalykh.Pages
         private void TimerSecond(object sender, EventArgs e)
         {
             full_second++;
+            interval_time++;
             float hours = (int) (full_second / 60 /  60);
             float minuts = (int)(full_second / 60) - (hours * 60);
             float seconds = full_second - (hours * 60 * 60) - (minuts * 60);
             string s_seconds = seconds.ToString();
             if (seconds < 10) s_seconds = "0" + seconds;
             string s_minuts = minuts.ToString();
-            if (minuts < 10) s_minuts += "0" + minuts;
+            if (minuts < 10) s_minuts = "0" + minuts;
             string s_hours = hours.ToString();
             if (hours < 10) s_hours = "0" + hours;
             time.Content = s_hours + ":" + s_minuts + ":" + s_seconds;
@@ -59,6 +61,13 @@ namespace TimeLord_Vyalykh.Pages
                 start_stopwatch = false;
                 start.Content = "Начать";
             }
+        }
+
+        private void interval_button(object sender, RoutedEventArgs e)
+        {
+            TimeSpan intervalTime = TimeSpan.FromSeconds(interval_time);
+            interval.Items.Add(intervalTime.ToString());
+            interval_time = 0;
         }
     }
 }
